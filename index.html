@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillCraft Technology - Verify Certificate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6f8fb 0%, #eef2f6 100%);
+      color: #222;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    
+    .bar {
+      width: 8px;
+      border-radius: 4px 4px 0 0;
+    }
+    
+    .bar-1 {
+      height: 70%;
+      background: #ff4b4b;
+    }
+    
+    .bar-2 {
+      height: 50%;
+      background: #ffc107;
+    }
+    
+    .bar-3 {
+      height: 85%;
+      background: #2196f3;
+    }
+    
+    .brand {
+      font-weight: 700;
+      color: #ff4b4b;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+    
+    .verified-badge {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+    }
+    
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      padding: 35px;
+      flex-grow: 1;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #111;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 28px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #ff4b4b, #2196f3);
+      border-radius: 2px;
+    }
+    
+    .field {
+      margin-bottom: 18px;
+      display: flex;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      align-items: center;
+    }
+    
+    .field:last-child {
+      border-bottom: none;
+    }
+    
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: white;
+      font-size: 18px;
+    }
+    
+    .id-icon {
+      background: linear-gradient(135deg, #ff4b4b, #ff7676);
+    }
+    
+    .name-icon {
+      background: linear-gradient(135deg, #2196f3, #21b0f3);
+    }
+    
+    .track-icon {
+      background: linear-gradient(135deg, #ff9800, #ffb74d);
+    }
+    
+    .college-icon {
+      background: linear-gradient(135deg, #9c27b0, #ba68c8);
+    }
+    
+    .date-icon {
+      background: linear-gradient(135deg, #4caf50, #66bb6a);
+    }
+    
+    .lor-icon {
+      background: linear-gradient(135deg, #607d8b, #78909c);
+    }
+    
+    .label {
+      font-weight: 600;
+      color: #666;
+      width: 120px;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+    
+    .value {
+      font-weight: 700;
+      color: #222;
+      font-size: 16px;
+    }
+    
+    .lor-value {
+      color: #4CAF50;
+    }
+    
+    footer {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 40px 20px 20px;
+      margin-top: 40px;
+    }
+    
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .footer-section h3 {
+      font-size: 18px;
+      margin-bottom: 18px;
+      color: #fff;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    
+    .footer-section h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: #ff4b4b;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #bdc3c7;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: #ff4b4b;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #34495e;
+      font-size: 14px;
+      color: #95a5a6;
+    }
+    
+    @media (max-width: 600px) {
+      main {
+        margin: 20px;
+        padding: 25px 20px;
+      }
+      
+      .field {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .icon {
+        margin-bottom: 8px;
+      }
+      
+      .label {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <div class="logo">
+        <div class="bar bar-1"></div>
+        <div class="bar bar-2"></div>
+        <div class="bar bar-3"></div>
+      </div>
+      <div class="brand">SkillCraft Technology</div>
+    </div>
+    <div class="verified-badge">
+      <i class="fas fa-shield-check"></i> Verified Certificate
+    </div>
+  </header>
+  
+  <main>
+    <h1>Certificate Verification</h1>
+    <div class="field">
+      <div class="icon id-icon">
+        <i class="fas fa-id-card"></i>
+      </div>
+      <span class="label">Certificate ID:</span>
+      <span class="value">SCT/SEP25/0512</span>
+    </div>
+    <div class="field">
+      <div class="icon name-icon">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <span class="label">Name:</span>
+      <span class="value">Shruti Vishal Ranmale</span>
+    </div>
+    <div class="field">
+      <div class="icon track-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <span class="label">Track:</span>
+      <span class="value">Data Science</span>
+    </div>
+    <div class="field">
+      <div class="icon college-icon">
+        <i class="fas fa-university"></i>
+      </div>
+      <span class="label">College:</span>
+      <span class="value">SVKM Institute of Technology Dhule</span>
+    </div>
+    <div class="field">
+      <div class="icon date-icon">
+        <i class="fas fa-calendar-alt"></i>
+      </div>
+      <span class="label">Date:</span>
+      <span class="value">2025-10-01</span>
+    </div>
+    <div class="field">
+      <div class="icon lor-icon">
+        <i class="fas fa-envelope-open-text"></i>
+      </div>
+      <span class="label">LoR:</span>
+      <span class="value lor-value">Yes</span>
+    </div>
+   
+
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About SkillCraft</h3>
+        <p>SkillCraft Technology is a leading provider of industry-relevant certification programs, helping students and professionals advance their careers.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="#"><i class="fas fa-certificate"></i> Certifications</a></li>
+          <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+          <li><a href="#"><i class="fas fa-phone"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+          <li><a href="#"><i class="fas fa-user-shield"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-undo"></i> Return Policy</a></li>
+          <li><a href="#"><i class="fas fa-gavel"></i> Legal Notice</a></li>
+        </ul>
+      </div>
+      
+   
+    </div>
+    
+    <div class="copyright">
+      © 2025 SkillCraft Technology. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
